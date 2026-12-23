@@ -34,6 +34,21 @@ A front-end website design recreated based on a provided reference screenshot.
 
 **Image Asset:** Cyclist illustration used in the design.
 
+## Task 03: Color Studio (Interactive Web Page)
+
+A single-page website that uses JavaScript for mouse interactions and popups.
+
+**Features:**
+
+Navigation menu with Home, Contact and Login.
+Four boxes in a two-by-two grid.
+Each box changes to its own color on mouse movement and turns white when the mouse stops or leaves.
+Contact section.
+Login popup with username and password fields, which closes when clicking outside it.
+Success popup after login, which closes on click.
+
+**Technologies:**HTML5, CSS3, JavaScript
+
 ## Author
 
 Aaditya Sapkota
