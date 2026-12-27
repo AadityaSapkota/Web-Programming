@@ -24,6 +24,29 @@ const products = [
  let authMode = "login";
  let wishlist = JSON.parse(localStorage.getItem("grandLineWishlist")) || [];
  
+ // sessionStorage helpers: data lasts only until this browser tab is closed.
+ const saveSession = (key, value) => sessionStorage.setItem(key, JSON.stringify(value));
+ const loadSession = (key, fallback) => {
+   try { return JSON.parse(sessionStorage.getItem(key)) || fallback; }
+   catch (error) { return fallback; }
+ };
+
+ // Remember the selected category, search text and sort order.
+ const saveViewState = () => saveSession("grandLineView", {
+   category: currentCategory,
+   search: $("#searchInput").val() || "",
+   sort: $("#sortSelect").val()
+ });
+ const restoreViewState = () => {
+   const view = loadSession("grandLineView", null);
+   if (!view) return;
+   currentCategory = view.category;
+   $("#searchInput").val(view.search);
+   $("#sortSelect").val(view.sort);
+   $(".filter-pill").removeClass("active");
+   $(`.filter-pill[data-category="${currentCategory}"]`).addClass("active");
+ };
+
  // Arrow function: save cart data permanently in localStorage.
  const saveCart = () => localStorage.setItem("grandLineCart", JSON.stringify(cart));
  const money = amount => "NPR " + amount.toLocaleString("en-IN");
@@ -53,6 +76,7 @@ const products = [
        </div>
      </article>`).join(""));
    $("#noResults").prop("hidden", shownProducts.length !== 0);
+   saveViewState();
  };
  
  // Arrow function: add a product and its quantity to the cart.
@@ -218,9 +242,27 @@ const products = [
    $("#checkoutItems").text(cart.reduce((sum,item) => sum + item.quantity,0));
    $("#checkoutShipping").text(money(shipping));
    $("#checkoutTotal").text(money(calculateTotal() + shipping));
+   restoreCheckoutDraft();
    sessionStorage.setItem("checkoutStarted", "true");
    closeCart(); openModal("#checkoutModal");
  });
+ // Keep what the shopper has typed in the checkout form, even after a refresh.
+ $("#checkoutForm").on("input change", () => saveSession("grandLineCheckoutDraft", {
+   name:$("#shipName").val(), email:$("#shipEmail").val(), address:$("#shipAddress").val(),
+   city:$("#shipCity").val(), phone:$("#shipPhone").val(),
+   payment:$('input[name="payment"]:checked').val()
+ }));
+ const restoreCheckoutDraft = () => {
+   const draft = loadSession("grandLineCheckoutDraft", null);
+   if (!draft) return;
+   $("#shipName").val(draft.name);
+   $("#shipEmail").val(draft.email);
+   $("#shipAddress").val(draft.address);
+   $("#shipCity").val(draft.city);
+   $("#shipPhone").val(draft.phone);
+   if (draft.payment) $(`input[name="payment"][value="${draft.payment}"]`).prop("checked", true);
+ };
+
  $("#checkoutForm").on("submit", function(event) {
    event.preventDefault();
    const order = {
@@ -236,6 +278,8 @@ const products = [
    showToast("Order placed! Thank you for shopping with us.");
    alert("ORDER CONFIRMED!\\n\\nThank you, " + order.customer + ".\\nPayment method: " + order.payment + "\\nTotal: " + money(order.total) + "\\n\\nThis is a frontend demo. No payment was processed.");
    sessionStorage.removeItem("checkoutStarted");
+   sessionStorage.removeItem("grandLineCheckoutDraft");
+   this.reset();
  });
  
  // Contact form is a frontend-only demonstration.
@@ -260,6 +304,7 @@ const products = [
  
  // Retrieve saved cart and wishlist when the page loads.
  $(document).ready(() => {
+   restoreViewState(); // must run before renderProducts()
    renderProducts();
    updateCart();
    const recentlyViewed = JSON.parse(sessionStorage.getItem("recentlyViewed")) || [];
