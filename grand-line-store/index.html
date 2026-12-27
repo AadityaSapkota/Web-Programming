@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Line Store | One Piece Merchandise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-strip">FREE SHIPPING ON ORDERS OVER NPR 5,000</div>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">☠</span><span>GRAND LINE <b>STORE</b></span></a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#shop">Shop</a>
+      <a class="nav-link" href="#categories">Categories</a>
+      <a class="nav-link" href="#about">About Us</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box"><input id="searchInput" type="search" placeholder="Search merchandise..."><span>⌕</span></label>
+      <button class="icon-btn account-btn" id="openAuth" aria-label="Login">♙</button>
+      <button class="icon-btn cart-trigger" id="openCart" aria-label="Open cart">🛒<span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">THE ADVENTURE STARTS HERE</p>
+        <h1>GEAR UP FOR<br><em>THE GRAND LINE.</em></h1>
+        <p class="hero-copy">Wear your adventure. Discover anime-inspired streetwear, collectibles and crew essentials.</p>
+        <a href="#shop" class="btn btn-red">EXPLORE THE COLLECTION <span>→</span></a>
+        <div class="hero-note">✦ MADE FOR EVERY STRAW HAT AT HEART</div>
+      </div>
+      <div class="hero-art" aria-label="Anime-inspired pirate adventure artwork">
+        <div class="sun-disc"></div><div class="hero-skull">☠</div>
+        <div class="hero-stamp">WANTED<br><strong>YOUR NEXT<br>FAVOURITE</strong></div>
+      </div>
+      <div class="hero-bottom"><span>01 / 03</span><span>NEW WORLD COLLECTION</span><span>SCROLL TO DISCOVER ↓</span></div>
+    </section>
+
+    <section class="section-wrap" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow red-text">HANDPICKED FOR THE CREW</p><h2>FEATURED <em>MERCHANDISE</em></h2></div>
+        <a href="#allProducts" class="text-link">VIEW ALL PRODUCTS ↗</a>
+      </div>
+      <div class="shop-toolbar">
+        <div class="filter-pills" id="categoryFilters">
+          <button class="filter-pill active" data-category="All">All Items</button>
+          <button class="filter-pill" data-category="Hoodies">Hoodies</button>
+          <button class="filter-pill" data-category="T-Shirts">T-Shirts</button>
+          <button class="filter-pill" data-category="Shoes">Shoes</button>
+          <button class="filter-pill" data-category="Socks">Socks</button>
+          <button class="filter-pill" data-category="Caps">Caps</button>
+          <button class="filter-pill" data-category="Accessories">Accessories</button>
+          <button class="filter-pill" data-category="Posters">Posters</button>
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div id="noResults" class="empty-state" hidden>No treasures found. Try another search or category.</div>
+    </section>
+
+    <section class="category-section" id="categories">
+      <div class="section-wrap">
+        <div class="section-heading light-heading"><div><p class="eyebrow gold-text">FIND YOUR CREW</p><h2>SHOP BY <em>CATEGORY</em></h2></div><span class="subtle">A little something for every adventure.</span></div>
+        <div class="category-grid">
+          <button class="category-tile tile-hoodie" data-pick="Hoodies"><span>01</span><b>HOODIES</b></button>
+          <button class="category-tile tile-tee" data-pick="T-Shirts"><span>02</span><b>T-SHIRTS</b></button>
+          <button class="category-tile tile-shoes" data-pick="Shoes"><span>03</span><b>SHOES</b></button>
+          <button class="category-tile tile-socks" data-pick="Socks"><span>04</span><b>SOCKS</b></button>
+          <button class="category-tile tile-caps" data-pick="Caps"><span>05</span><b>CAPS</b></button>
+          <button class="category-tile tile-accessories" data-pick="Accessories"><span>06</span><b>ACCESSORIES</b></button>
+          <button class="category-tile tile-collect" data-pick="Posters"><span>07</span><b>POSTERS & COLLECTIBLES</b></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-band">
+      <div><p class="eyebrow gold-text">SET SAIL WITH THE CREW</p><h2>FREE SHIPPING<br><em>ON ORDERS OVER NPR 5,000!</em></h2><p>Find your favourite One Piece-inspired merchandise and gear up for the Grand Line.</p></div>
+      <a href="#shop" class="btn btn-gold">SHOP NOW →</a>
+      <span class="promo-skull">☠</span>
+    </section>
+
+    <section class="section-wrap about-section" id="about">
+      <div class="about-symbol">☠</div><div><p class="eyebrow red-text">OUR LITTLE CORNER OF THE SEA</p><h2>WELCOME TO <em>GRAND LINE STORE.</em></h2><p>We bring anime-inspired streetwear and collectibles together for fans who want to carry a little adventure into everyday life. Explore the collection, find your favourite pieces and build a look worthy of your crew.</p><p class="small-note">Academic frontend demonstration project. This store does not process real payments or use a backend.</p></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-wrap contact-grid">
+        <div><p class="eyebrow gold-text">SEND A MESSAGE IN A BOTTLE</p><h2>LET'S <em>CONNECT.</em></h2><p>Questions about an item or your order? Send our crew a message.</p></div>
+        <form id="contactForm" class="contact-form"><input required placeholder="Your name"><input type="email" required placeholder="Email address"><textarea required rows="3" placeholder="Your message"></textarea><button class="btn btn-red" type="submit">SEND MESSAGE →</button><p id="contactMessage" class="form-message"></p></form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <a class="brand" href="#home"><span class="brand-mark">☠</span><span>GRAND LINE <b>STORE</b></span></a>
+      <p>Set sail with style. Find your treasure and follow your adventure.</p>
+    </div>
+    <div class="footer-column">
+      <h4>QUICK LINKS</h4>
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+    </div>
+    <div class="footer-column">
+      <h4>CATEGORIES</h4>
+      <a href="#categories">Hoodies</a><a href="#categories">T-Shirts</a><a href="#categories">Shoes</a><a href="#categories">Accessories</a>
+    </div>
+    <div class="footer-column footer-contact">
+      <h4>GET IN TOUCH</h4>
+      <p>✉ grandlinestore@gmail.com</p><p>One Piece Fan Store</p>
+    </div>
+    <small class="footer-copy">© 2026 Grand Line Store · Frontend college project · All prices in NPR</small>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><div><p class="eyebrow red-text">YOUR TREASURE</p><h3>SHOPPING CART <span id="drawerCount">(0)</span></h3></div><button class="close-btn" id="closeCart" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer"><div class="total-line"><span>Subtotal</span><strong id="cartSubtotal">NPR 0</strong></div><div class="total-line muted"><span>Shipping</span><span id="shippingCost">Calculated at checkout</span></div><button id="checkoutBtn" class="btn btn-red w-100">PROCEED TO CHECKOUT →</button><p class="secure-note">🔒 Demo checkout · no real payment is taken</p></div>
+  </aside>
+
+  <!-- Authentication modal -->
+  <div class="modal-shell" id="authModal">
+    <div class="modal-card auth-card">
+      <button class="close-btn modal-close" aria-label="Close">×</button>
+      <p class="eyebrow red-text">WELCOME ABOARD</p><h3 id="authTitle">LOGIN TO YOUR ACCOUNT</h3>
+      <div class="auth-tabs"><button class="auth-tab active" data-mode="login">LOGIN</button><button class="auth-tab" data-mode="register">REGISTER</button></div>
+      <form id="authForm">
+        <div class="field-group" id="nameField" hidden><label>Full name</label><input id="authName" type="text" placeholder="Your name"></div>
+        <div class="field-group"><label>Email address</label><input id="authEmail" type="email" required placeholder="you@example.com"></div>
+        <div class="field-group"><label>Password</label><div class="password-wrap"><input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters"><button type="button" id="togglePassword">SHOW</button></div></div>
+        <p class="form-message" id="authMessage"></p><button class="btn btn-red w-100" id="authSubmit" type="submit">LOGIN →</button>
+      </form>
+      <p class="demo-disclaimer">Demo only: account details are stored in this browser's localStorage, not on a secure server.</p>
+    </div>
+  </div>
+
+  <!-- Product detail modal -->
+  <div class="modal-shell" id="detailModal"><div class="modal-card detail-card"><button class="close-btn modal-close" aria-label="Close">×</button><div id="detailContent"></div></div></div>
+
+  <!-- Checkout modal -->
+  <div class="modal-shell" id="checkoutModal"><div class="modal-card checkout-card"><button class="close-btn modal-close" aria-label="Close">×</button><p class="eyebrow red-text">ALMOST THERE</p><h3>CHECKOUT</h3>
+    <form id="checkoutForm" class="checkout-grid">
+      <div><h4>SHIPPING INFORMATION</h4><label>Full name<input id="shipName" required placeholder="Your full name"></label><label>Email<input id="shipEmail" type="email" required placeholder="you@example.com"></label><label>Address<input required id="shipAddress" placeholder="Street, area"></label><div class="two-fields"><label>City<input required id="shipCity" placeholder="Kathmandu"></label><label>Phone<input required id="shipPhone" type="tel" pattern="[0-9+ -]{7,15}" placeholder="98XXXXXXXX"></label></div></div>
+      <div><h4>PAYMENT METHOD</h4><label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery" checked> <span>📦</span> Cash on Delivery</label><label class="payment-option"><input type="radio" name="payment" value="eSewa"> <span class="esewa">e</span> eSewa (demo)</label><label class="payment-option"><input type="radio" name="payment" value="Khalti"> <span class="khalti">K</span> Khalti (demo)</label><div class="checkout-summary"><div class="total-line"><span>Items</span><b id="checkoutItems">0</b></div><div class="total-line"><span>Shipping</span><b id="checkoutShipping">NPR 0</b></div><div class="total-line grand-total"><span>Total</span><b id="checkoutTotal">NPR 0</b></div></div><button class="btn btn-red w-100" type="submit">PLACE DEMO ORDER →</button></div>
+    </form>
+    <p class="demo-disclaimer">eSewa and Khalti are visual demonstrations only. No payment gateway is connected.</p>
+  </div></div>
+
+  <div class="toast-message" id="toastMessage">Added to your cart</div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
